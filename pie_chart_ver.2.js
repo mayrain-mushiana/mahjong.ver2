@@ -370,11 +370,12 @@ function updateChart() {
   ctx.fillText("+", centerX, centerY + 210);
   ctx.fillText("=", centerX + 88, centerY + 210);
 
-  if (totalPoints > 0) {
+　if (totalPoints + totalGameFee + totalTopPrize > 0) {
     ctx.fillStyle = "green";
   } else {
     ctx.fillStyle = "red";
   }
+     
   ctx.fillText("総合pt", centerX + 130, centerY + 180);
   ctx.fillText(
     totalPoints + totalGameFee + totalTopPrize + "pt",
@@ -388,11 +389,14 @@ function updateChart() {
   ctx.fillText("トップ賞", centerX + 45, centerY + 180);
   ctx.fillText(totalTopPrize + "pt", centerX + 45, centerY + 210);
 
-  if (totalPoints - totalGameFee - totalTopPrize > 0) {
+  
+
+　if (totalPoints > 0) {
     ctx.fillStyle = "green";
   } else {
     ctx.fillStyle = "red";
   }
+   
   ctx.fillText("収支", centerX - 130, centerY + 180);
   ctx.fillText(totalPoints + "pt", centerX - 130, centerY + 210);
 

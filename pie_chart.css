@@ -1,0 +1,483 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-bottom: 120px;
+}
+.header {
+  background-color: gray;
+  height: 50px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto; /* 横中央に寄せる */
+}
+h2 {
+  font-size: 24px;
+  color: white;
+  line-height: 50px;
+  margin: 0;
+}
+
+#pieChart {
+  margin: 0 auto;
+}
+
+#monthContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.month-button {
+  width: 30px;
+  height: 30px;
+  background-color: gray;
+  color: white;
+  font-size: 20px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#recordListContainer {
+  overflow: hidden;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  position: relative;
+}
+#recordLists {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+}
+.record-list {
+  list-style: none;
+  padding: 0;
+  min-width: 100%;
+  text-align: center;
+}
+.record-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+}
+
+.points-right {
+  text-align: right;
+  width: 80px; /* 適宜調整 */
+}
+
+.record-list li:nth-child(odd) {
+  background-color: #f0f0f0;
+}
+
+.record-list li:nth-child(even) {
+  background-color: lightgray;
+}
+
+#formContainer {
+  width: 100%;
+  margin: 0 auto;
+  background-color: #f5f5f5;
+  font-family: sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  overflow-y: auto;
+  height: 100vh;
+  padding-bottom: 2em;
+  display: none;
+  max-width: 800px;
+}
+
+#update-formContainer {
+  width: 100%;
+  margin: 0 auto;
+  background-color: #f5f5f5;
+  font-family: sans-serif;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  overflow-y: auto;
+  height: 100vh;
+  padding-bottom: 2em;
+  display: none;
+  max-width: 800px;
+}
+
+.formHeader {
+  width: 100%;
+  height: 50px;
+  background-color: #333;
+  color: white;
+  font-size: 1.2em;
+  position: relative;
+  line-height: 50px;
+  font-weight: bold;
+}
+
+#first,
+#update-first {
+  background-color: #d1f0d1; /* 淡い緑色 */
+  border: none;
+}
+
+#second,
+#update-second {
+  background-color: #ffd5a5; /* 淡いオレンジ */
+  border: none;
+}
+
+#third,
+#update-third {
+  background-color: #d2b59f; /* 淡い茶色 */
+  border: none;
+}
+
+#closeForm,
+#update-closeForm {
+  position: absolute;
+  height: 50px;
+  line-height: 50px;
+  right: 1em;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+}
+
+.formSection {
+  width: 100%;
+  border-bottom: 1px solid #ccc;
+  background-color: white;
+}
+
+.sectionLabel {
+  display: block;
+  padding-left: 10px;
+  font-weight: bold;
+  text-align: left;
+  height: 30px;
+  line-height: 30px;
+  background-color: lightgray;
+}
+
+.rankingLabel {
+  font-weight: bold;
+  line-height: 50px;
+  padding-left: 5px;
+}
+
+.formSection input,
+.formSection select,
+.formSection textarea {
+  width: 100%;
+  box-sizing: border-box;
+  height: 50px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.formRow {
+  display: flex;
+  gap: 5px;
+  height: 50px;
+}
+
+.formRow > div {
+  flex: 1;
+}
+
+#pointType,
+#update-pointType {
+  text-align: center;
+  font-size: 16px;
+  width: 100px;
+}
+
+#points,
+#update-points {
+  width: 150px;
+}
+
+#gameFee,
+#topPrize,
+#update-gameFee,
+#update-topPrize {
+  width: 70px;
+  font-size: 16px;
+}
+
+#pointLabel,
+#update-pointLabel,
+#gameFeeLabel,
+#topPrizeLabel,
+#gameFeeLabelPt,
+#topPrizeLabelPt,
+#update-gameFeeLabel,
+#update-topPrizeLabel,
+#update-gameFeeLabelPt,
+#update-topPrizeLabelPt {
+  font-weight: bold;
+}
+
+.selectShopSection {
+  display: flex;
+}
+
+#shopName,
+#update-shopName {
+  border: none;
+  padding-left: 10px;
+  font-size: 16px;
+  width: 60%;
+}
+
+#addShop,
+#deleteShop,
+#update-addShop,
+#update-deleteShop {
+  border: 1px;
+  text-align: center;
+  width: 20%;
+  height: 50px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#addShop,
+#update-addShop {
+  background-color: lightpink;
+}
+
+#deleteShop,
+#update-deleteShop {
+  background-color: lightblue;
+}
+
+#recordDate,
+#update-recordDate {
+  border: none;
+  text-align: left;
+  padding-left: 10px;
+  font-size: 16px;
+}
+
+#memo,
+#update-memo {
+  border: none;
+}
+
+#addButton {
+  width: 80px;
+  height: 80px;
+  margin: 2em auto;
+  display: flex; /* ← ここ */
+  align-items: center; /* ← 縦方向中央 */
+  justify-content: center; /* ← 横方向中央 */
+  font-size: 50px; /* ← 文字を大きくしてもOK */
+  background-color: orange;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  z-index: 999;
+  position: fixed;
+  bottom: -60px;
+  right: 30px;
+  padding: 0; /* ← paddingは0にするのが無難 */
+  text-align: center;
+  opacity: 0.8;
+}
+
+#stackButton {
+  background-color: orange;
+  width: 300px;
+  height: 40px;
+  line-height: 40px;
+  font-weight: bold;
+  color: white;
+  font-size: 28px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+#update-updateButton {
+  background-color: orange;
+  width: 150px;
+  height: 40px;
+  line-height: 40px;
+  font-weight: bold;
+  color: white;
+  font-size: 28px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+  margin-right: 10px;
+}
+
+#update-deleteButton {
+  background-color: lightgray;
+  width: 150px;
+  height: 40px;
+  line-height: 40px;
+  font-weight: bold;
+  color: gray;
+  font-size: 28px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+  margin-left: 10px;
+}
+
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3); /* 半透明でも透明でもOK */
+  z-index: 1001; /* 他の要素より前に出す */
+  display: none; /* 初期は非表示 */
+}
+
+#addShopForm {
+  display: none;
+  width: 250px;
+  height: 150px;
+  border: 1px solid #ccc;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: wheat;
+  margin: 0 auto;
+  z-index: 1002;
+  position: fixed;
+  top: 150px;
+}
+
+#addShopFormHeader {
+  background-color: gray;
+  color: white;
+  font-weight: bold;
+  height: 30px;
+  line-height: 30px;
+}
+
+#closeShopForm {
+  position: absolute;
+  height: 30px;
+  line-height: 30px;
+  right: 0.5em;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+}
+
+#shopInput {
+  margin-top: 20px;
+  width: 200px;
+  height: 30px;
+  border-radius: 2px;
+  font-size: 16px;
+}
+
+#submitShopButton,
+#cancelShopButton {
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  color: white;
+  margin-top: 20px;
+  width: 100px;
+  height: 30px;
+}
+
+#submitShopButton {
+  background-color: orange;
+}
+
+#cancelShopButton {
+  background-color: gray;
+}
+
+input {
+  width: 125px;
+  text-align: center;
+}
+
+#deleteShopForm {
+  display: none;
+  width: 250px;
+  height: 150px;
+  border: 1px solid #ccc;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: wheat;
+  margin: 0 auto;
+  z-index: 1002;
+  position: fixed;
+  top: 150px;
+}
+
+#deleteShopFormHeader {
+  background-color: gray;
+  color: white;
+  font-weight: bold;
+  height: 30px;
+  line-height: 30px;
+}
+
+#closeDeleteShopForm {
+  position: absolute;
+  height: 30px;
+  line-height: 30px;
+  right: 0.5em;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+}
+
+#deleteShopInput {
+  margin-top: 20px;
+  width: 200px;
+  height: 30px;
+  border-radius: 2px;
+}
+
+#submitDeleteShopButton,
+#cancelDeleteShopButton {
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  color: white;
+  margin-top: 20px;
+  width: 100px;
+  height: 30px;
+}
+
+#submitDeleteShopButton {
+  background-color: orange;
+}
+
+#cancelDeleteShopButton {
+  background-color: gray;
+}
+
+.points-right span {
+  margin-right: 30px;
+}
+
+.edit-button {
+  border: none;
+  background-color: transparent;
+  font-size: 16px;
+}

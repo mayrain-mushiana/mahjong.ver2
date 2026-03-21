@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>麻雀成績管理</title>
+    <link rel="stylesheet" href="pie_chart.css" />
+  </head>
+  <body>
+    <div class="header"><h2>麻雀成績管理アプリ</h2></div>
+
+    <div id="monthContainer">
+      <button class="month-button" onclick="changeMonth(-1)">◁</button>
+      <h3 id="currentMonth"></h3>
+      <button class="month-button" onclick="changeMonth(1)">▷</button>
+    </div>
+
+    <canvas id="pieChart" width="350" height="350"></canvas>
+
+    <div id="recordListContainer">
+      <div id="recordLists"></div>
+    </div>
+
+    <button id="addButton">+</button>
+
+    <div id="formContainer">
+      <div class="formHeader">
+        成績入力
+        <button id="closeForm">×</button>
+      </div>
+
+      <!-- 着順 -->
+      <div class="formSection">
+        <label class="sectionLabel">着順</label>
+        <div class="formRow">
+          <label class="rankingLabel" for="first"
+            ><span style="color: green">1着：</span></label
+          >
+          <div>
+            <input type="number" id="first" min="0" placeholder="-" />
+          </div>
+          <label class="rankingLabel" for="second"
+            ><span style="color: orange">2着：</span></label
+          >
+          <div>
+            <input type="number" id="second" min="0" placeholder="-" />
+          </div>
+          <label class="rankingLabel" for="third"
+            ><span style="color: brown">3着：</span></label
+          >
+          <div>
+            <input type="number" id="third" min="0" placeholder="-" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 勝敗とポイント -->
+      <div class="formSection">
+        <label class="sectionLabel">獲得ポイント</label>
+        <div class="formRow">
+          <div>
+            <select id="pointType">
+              <option value="win" style="color: red">勝ち</option>
+              <option value="lose" style="color: blue">負け</option>
+            </select>
+          </div>
+          <div>
+            <input type="number" id="points" placeholder="-" />
+            <label for="points" id="pointLabel">pt</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 店名 -->
+      <div class="formSection">
+        <label class="sectionLabel">店名</label>
+        <div class="selectShopSection">
+          <select id="shopName">
+            <option value="A店">A店</option>
+          </select>
+          <button id="addShop" onclick="addShop()">+</button>
+          <button id="deleteShop" onclick="deleteShop()">-</button>
+        </div>
+      </div>
+
+      <!-- ゲーム代・トップ賞 -->
+      <div class="formSection">
+        <label class="sectionLabel">ゲーム代・トップ賞</label>
+        <div class="formRow">
+          <div>
+            <label for="gameFee" id="gameFeeLabel">ゲーム代</label>
+            <input type="number" id="gameFee" placeholder="-" />
+            <label for="gameFee" id="gameFeeLabelPt">pt</label>
+          </div>
+          <div>
+            <label for="topPrize" id="topPrizeLabel">トップ賞</label>
+            <input type="number" id="topPrize" placeholder="-" />
+            <label for="topPrize" id="topPrizeLabelPt">pt</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日付 -->
+      <div
+        class="formSection"
+        onclick="document.getElementById('recordDate').showPicker()"
+      >
+        <label class="sectionLabel">日付</label>
+        <input type="date" id="recordDate" />
+      </div>
+
+      <!-- メモ -->
+      <div class="formSection">
+        <label class="sectionLabel">メモ</label>
+        <textarea
+          id="memo"
+          rows="4"
+          placeholder="自由に記述してください"
+        ></textarea>
+      </div>
+
+      <!-- 追加ボタン -->
+      <button id="stackButton" onclick="addRecord()">追加</button>
+    </div>
+
+    <div id="update-formContainer">
+      <div class="formHeader">
+        成績編集
+        <button id="update-closeForm">×</button>
+      </div>
+
+      <!-- 着順 -->
+      <div class="formSection">
+        <label class="sectionLabel">着順</label>
+        <div class="formRow">
+          <label class="rankingLabel" for="update-first"
+            ><span style="color: green">1着：</span></label
+          >
+          <div>
+            <input type="number" id="update-first" min="0" placeholder="-" />
+          </div>
+          <label class="rankingLabel" for="update-second"
+            ><span style="color: orange">2着：</span></label
+          >
+          <div>
+            <input type="number" id="update-second" min="0" placeholder="-" />
+          </div>
+          <label class="rankingLabel" for="update-third"
+            ><span style="color: brown">3着：</span></label
+          >
+          <div>
+            <input type="number" id="update-third" min="0" placeholder="-" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 勝敗とポイント -->
+      <div class="formSection">
+        <label class="sectionLabel">獲得ポイント</label>
+        <div class="formRow">
+          <div>
+            <select id="update-pointType">
+              <option value="win" style="color: red">勝ち</option>
+              <option value="lose" style="color: blue">負け</option>
+            </select>
+          </div>
+          <div>
+            <input type="number" id="update-points" placeholder="-" />
+            <label for="points" id="update-pointLabel">pt</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 店名 -->
+      <div class="formSection">
+        <label class="sectionLabel">店名</label>
+        <div class="selectShopSection">
+          <select id="update-shopName">
+            <option value="A店">A店</option>
+          </select>
+          <button id="update-addShop" onclick="addShop()">+</button>
+          <button id="update-deleteShop" onclick="deleteShop()">-</button>
+        </div>
+      </div>
+
+      <!-- ゲーム代・トップ賞 -->
+      <div class="formSection">
+        <label class="sectionLabel">ゲーム代・トップ賞</label>
+        <div class="formRow">
+          <div>
+            <label for="update-gameFee" id="update-gameFeeLabel"
+              >ゲーム代</label
+            >
+            <input type="number" id="update-gameFee" placeholder="-" />
+            <label for="update-gameFee" id="update-gameFeeLabelPt">pt</label>
+          </div>
+          <div>
+            <label for="update-topPrize" id="update-topPrizeLabel"
+              >トップ賞</label
+            >
+            <input type="number" id="update-topPrize" placeholder="-" />
+            <label for="update-topPrize" id="update-topPrizeLabelPt">pt</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 日付 -->
+      <div
+        class="formSection"
+        onclick="document.getElementById('update-recordDate').showPicker()"
+      >
+        <label class="sectionLabel">日付</label>
+        <input type="date" id="update-recordDate" />
+      </div>
+
+      <!-- メモ -->
+      <div class="formSection">
+        <label class="sectionLabel">メモ</label>
+        <textarea
+          id="update-memo"
+          rows="4"
+          placeholder="自由に記述してください"
+        ></textarea>
+      </div>
+
+      <!-- 追加ボタン -->
+      <button id="update-updateButton" onclick="">更新</button>
+      <button id="update-deleteButton" onclick="">削除</button>
+    </div>
+
+    <div id="overlay"></div>
+
+    <div id="addShopForm">
+      <div id="addShopFormHeader">
+        店名登録<button id="closeShopForm">×</button>
+      </div>
+      <input type="text" id="shopInput" placeholder="店名を入力" />
+      <br />
+      <button id="submitShopButton" value="submit">登録</button>
+      <button id="cancelShopButton" value="cancel">キャンセル</button>
+    </div>
+
+    <div id="deleteShopForm">
+      <div id="deleteShopFormHeader">
+        店名削除<button id="closeDeleteShopForm">×</button>
+      </div>
+      <select id="deleteShopInput">
+        <option value="A店">A店</option>
+        <option value="B店">B店</option>
+        <option value="C店">C店</option>
+      </select>
+      <br />
+      <button id="submitDeleteShopButton" value="submit">削除</button>
+      <button id="cancelDeleteShopButton" value="cancel">キャンセル</button>
+    </div>
+
+    <script src="pie_chart_ver.2.js"></script>
+  </body>
+</html>
